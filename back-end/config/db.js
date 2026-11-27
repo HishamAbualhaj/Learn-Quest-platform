@@ -28,7 +28,17 @@ const connection = mysql.createConnection({
 
 
 connection.connect((err) => {
-  if (err) throw err;
+  if (err) {
+      console.error("Database connection failed:", {
+      code: err.code,
+      message: err.message,
+      host: process.env.DB_HOST,
+      port: process.env.DB_PORT,
+      fatal: err.fatal,
+    });
+
+    process.exit(1);
+  };
   console.log("Connected to the database.");
 });
 
